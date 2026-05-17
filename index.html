@@ -1,0 +1,49 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Mentor AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- LEFT SIDE (INPUT AREA) -->
+    <div class="left">
+
+        <h1>Career Mentor AI</h1>
+
+        <p>Enter your skills to get career suggestions</p>
+
+        <!-- FORM -->
+        <form method="POST" action="/predict">
+            <input type="text" name="skills" placeholder="e.g. python, ml, html">
+
+            <button type="submit">Get Recommendation</button>
+        </form>
+
+    </div>
+
+    <!-- RIGHT SIDE (RESULT AREA) -->
+    <div class="right">
+
+        <h2>Result</h2>
+
+        {% if result %}
+            <div class="card">
+                <p>Your Recommended Career</p>
+                <h3>{{ result }}</h3>
+            </div>
+        {% else %}
+            <p class="placeholder">Enter skills to see result here</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
